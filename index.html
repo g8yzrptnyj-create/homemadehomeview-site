@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HomemadeHomeview — Suporte & Privacidade / Support & Privacy</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #151923;
+      --surface-alt: #1c2230;
+      --border: rgba(255, 255, 255, 0.10);
+      --text: #f3f5f8;
+      --muted: #a3adbf;
+      --accent: #38d6cc;
+      --accent-soft: rgba(56, 214, 204, 0.14);
+      --radius: 18px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f5f7fa;
+        --surface: #ffffff;
+        --surface-alt: #eef2f7;
+        --border: rgba(15, 23, 42, 0.10);
+        --text: #111827;
+        --muted: #4b5563;
+        --accent: #0d9488;
+        --accent-soft: rgba(13, 148, 136, 0.10);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.85rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .lang-switch button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-switch button.active {
+      background: var(--accent);
+      color: #061316;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      border-color: var(--accent);
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      margin: 20px 0 8px;
+      font-size: 1.03rem;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+
+    ul {
+      margin: 8px 0 14px;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    strong {
+      color: var(--text);
+    }
+
+    .contact-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      padding: 16px 18px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .contact-box a {
+      display: inline-block;
+      background: var(--accent);
+      color: #061316;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+
+    .faq-item {
+      padding: 14px 16px;
+      background: var(--surface-alt);
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+
+    .faq-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .faq-item p {
+      margin: 0;
+      font-size: 0.94rem;
+    }
+
+    .updated {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 36px;
+    }
+
+    [data-lang] {
+      display: none;
+    }
+
+    html[lang="pt-BR"] [data-lang="pt"],
+    html[lang="en"] [data-lang="en"] {
+      display: block;
+    }
+
+    html[lang="pt-BR"] span[data-lang="pt"],
+    html[lang="en"] span[data-lang="en"] {
+      display: inline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>HomemadeHomeview</h1>
+        <p>
+          <span data-lang="pt">Painel de casa inteligente para iPad</span>
+          <span data-lang="en">Smart home wall dashboard for iPad</span>
+        </p>
+      </div>
+
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button id="btn-pt" type="button" onclick="setLang('pt-BR')">PT-BR</button>
+        <button id="btn-en" type="button" onclick="setLang('en')">EN</button>
+      </div>
+    </header>
+
+    <!-- ===================== PORTUGUÊS (BR) ===================== -->
+    <div data-lang="pt">
+      <nav>
+        <a href="#suporte">Suporte</a>
+        <a href="#faq">Perguntas Frequentes</a>
+        <a href="#privacidade">Política de Privacidade</a>
+      </nav>
+
+      <section id="suporte">
+        <h2>Suporte</h2>
+        <p>
+          O <strong>HomemadeHomeview</strong> transforma o seu iPad em um painel de parede em paisagem para casa inteligente, reunindo acessórios e cenas do Apple Home (HomeKit), controle de intensidade, cor e temperatura de lâmpadas, câmeras ao vivo com áudio bidirecional, sensores internos, previsão do tempo, agenda, lembretes, porta-retrato, controle de música/AirPlay, timer, cronômetro, recados à mão e modo StandBy econômico.
+        </p>
+
+        <div class="contact-box">
+          <div>
+            <strong>Precisa de ajuda ou quer enviar uma sugestão?</strong><br />
+            <span style="color: var(--muted); font-size: 0.92rem;">Respondemos por e-mail o mais breve possível.</span>
+          </div>
+          <a href="mailto:petruspm@gmail.com?subject=Suporte%20HomemadeHomeview">petruspm@gmail.com</a>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2>Perguntas Frequentes</h2>
+
+        <div class="faq-item">
+          <h3>Como liberar ou alterar permissões do app?</h3>
+          <p>
+            No iPad, abra <strong>Ajustes &gt; HomemadeHomeview</strong> para gerenciar o acesso a Casa (HomeKit), Localização, Calendários, Lembretes, Fotos, Mídia e Apple Music, Câmera e Microfone. Você também pode rever as permissões iniciais dentro do app em <strong>Ajustes &gt; Rever permissões</strong>.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Por que o botão "Falar" não aparece em algumas câmeras?</h3>
+          <p>
+            O áudio bidirecional é exibido apenas para câmeras e campainhas que expõem serviço de alto-falante compatível no Apple HomeKit. Câmeras sem esse recurso no HomeKit exibem apenas vídeo e áudio de entrada.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Como funciona o "Despertar por Câmera" no modo StandBy?</h3>
+          <p>
+            O recurso é opcional (desativado por padrão) e pode ser ativado nos Ajustes do app. Quando ligado, a câmera frontal do iPad verifica localmente a luminosidade do ambiente (para ativar o modo noturno em quarto escuro) e a presença/movimento para despertar a tela. Nenhuma imagem é salva ou enviada.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Como funciona a proteção de bateria (25% a 80%)?</h3>
+          <p>
+            Nos Ajustes do app, você pode vincular uma tomada inteligente HomeKit onde o carregador do iPad está conectado. O app desliga a tomada automaticamente ao atingir 80% de carga e religa ao chegar a 25%.
+          </p>
+        </div>
+      </section>
+
+      <section id="privacidade">
+        <h2>Política de Privacidade</h2>
+        <p class="updated">Última atualização: novembro de 2026</p>
+
+        <p>
+          A sua privacidade é prioridade no <strong>HomemadeHomeview</strong>. O aplicativo não exige criação de conta, não exibe anúncios, não utiliza rastreadores de terceiros e não envia seus dados pessoais para servidores próprios.
+        </p>
+
+        <h3>1. Armazenamento local</h3>
+        <p>
+          Todas as preferências do painel — rostos selecionados, cores, ícones personalizados, dispositivos favoritos, sensores fixados no relógio e recados escritos à mão — ficam armazenadas exclusivamente no seu iPad.
+        </p>
+
+        <h3>2. Como cada permissão é utilizada</h3>
+        <ul>
+          <li><strong>Casa (HomeKit):</strong> usada apenas para listar e controlar acessórios, cenas, câmeras e sensores da sua casa inteligente via framework nativo da Apple.</li>
+          <li><strong>Localização (Enquanto em uso):</strong> usada para obter a previsão do tempo da sua região. A última coordenada aproximada fica salva localmente no dispositivo para agilizar a exibição do clima.</li>
+          <li><strong>Calendários e Lembretes:</strong> usados somente para exibir próximos compromissos e listas de tarefas no painel e permitir marcar lembretes como concluídos.</li>
+          <li><strong>Fotos:</strong> acessada apenas quando você escolhe o bloco Porta-Retrato, para exibir localmente as fotos do álbum selecionado.</li>
+          <li><strong>Mídia e Apple Music:</strong> usada para exibir a faixa em reprodução e controlar pausa, troca de faixas, volume e AirPlay.</li>
+          <li><strong>Microfone:</strong> acessado exclusivamente quando você toca no botão <em>Falar</em> durante a visualização ao vivo de uma câmera HomeKit compatível com áudio bidirecional.</li>
+          <li><strong>Câmera frontal (opcional):</strong> quando você ativa o <em>Despertar por Câmera</em>, o vídeo é processado em tempo real e exclusivamente no dispositivo (para detectar presença e luminosidade do ambiente). Nenhuma foto ou gravação é armazenada ou transmitida.</li>
+        </ul>
+
+        <h3>3. Serviços de terceiros sob demanda</h3>
+        <ul>
+          <li><strong>Apple WeatherKit e Open-Meteo:</strong> coordenadas aproximadas são consultadas apenas para obter a previsão do tempo atual, horária e dos próximos dias.</li>
+          <li><strong>iTunes Search API (Apple):</strong> caso uma faixa em reprodução não forneça a imagem da capa localmente, o app consulta título e artista na API pública do iTunes apenas para baixar a capa do álbum.</li>
+        </ul>
+
+        <h3>4. Contato sobre privacidade</h3>
+        <p>
+          Em caso de dúvidas sobre esta Política de Privacidade, entre em contato pelo e-mail
+          <a href="mailto:petruspm@gmail.com" style="color: var(--accent);">petruspm@gmail.com</a>.
+        </p>
+      </section>
+    </div>
+
+    <!-- ===================== ENGLISH ===================== -->
+    <div data-lang="en">
+      <nav>
+        <a href="#support">Support</a>
+        <a href="#faq-en">FAQ</a>
+        <a href="#privacy">Privacy Policy</a>
+      </nav>
+
+      <section id="support">
+        <h2>Support</h2>
+        <p>
+          <strong>HomemadeHomeview</strong> turns your iPad into a landscape smart home wall dashboard, bringing together Apple Home (HomeKit) accessories and scenes, light brightness/color/temperature controls, live HomeKit cameras with two-way audio, indoor sensors, weather forecasts, calendar events, reminders, photo frame, Apple Music/AirPlay controls, timer, stopwatch, handwritten notes, and a low-power StandBy mode.
+        </p>
+
+        <div class="contact-box">
+          <div>
+            <strong>Need help or have feedback?</strong><br />
+            <span style="color: var(--muted); font-size: 0.92rem;">Send us an email and we'll get back to you as soon as possible.</span>
+          </div>
+          <a href="mailto:petruspm@gmail.com?subject=HomemadeHomeview%20Support">petruspm@gmail.com</a>
+        </div>
+      </section>
+
+      <section id="faq-en">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <h3>How do I grant or change app permissions?</h3>
+          <p>
+            On your iPad, open <strong>Settings &gt; HomemadeHomeview</strong> to manage access to HomeKit, Location, Calendars, Reminders, Photos, Media &amp; Apple Music, Camera, and Microphone. You can also revisit onboarding permissions inside the app under <strong>Settings &gt; Review permissions</strong>.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Why doesn't the "Talk" button appear for some cameras?</h3>
+          <p>
+            Two-way audio is shown only for HomeKit cameras and video doorbells that expose a compatible speaker service in Apple HomeKit. Cameras without that capability display live video and incoming audio only.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>How does "Wake by Camera" work in StandBy mode?</h3>
+          <p>
+            This feature is optional (off by default) and can be enabled in the app's Settings. When enabled, the iPad's front camera runs on-device brightness and presence detection to switch into dark-room night mode and wake the screen when you walk up. No images are ever stored or transmitted.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>How does iPad battery protection (25%–80%) work?</h3>
+          <p>
+            In the app's Settings, you can assign a HomeKit smart plug connected to your iPad charger. The app automatically turns the plug off at 80% battery and turns it back on at 25%.
+          </p>
+        </div>
+      </section>
+
+      <section id="privacy">
+        <h2>Privacy Policy</h2>
+        <p class="updated">Last updated: November 2026</p>
+
+        <p>
+          Your privacy matters. <strong>HomemadeHomeview</strong> does not require an account, contains no ads, uses no third-party analytics or tracking SDKs, and does not send your personal data to any developer-owned servers.
+        </p>
+
+        <h3>1. Local on-device storage</h3>
+        <p>
+          All dashboard settings—selected faces, colors, custom icons, favorite accessories, pinned climate sensors, and handwritten notes—are stored solely on your iPad.
+        </p>
+
+        <h3>2. How permissions are used</h3>
+        <ul>
+          <li><strong>HomeKit:</strong> used solely to display and control your smart home accessories, scenes, cameras, and sensors via Apple's native HomeKit framework.</li>
+          <li><strong>Location (When In Use):</strong> used to fetch your local weather forecast. The last approximate coordinate is cached locally on the device for faster updates.</li>
+          <li><strong>Calendars &amp; Reminders:</strong> used only to show upcoming events and task lists on the dashboard and let you mark reminders as completed.</li>
+          <li><strong>Photos:</strong> accessed only when you add the Photo Frame widget, to display photos locally from your chosen album.</li>
+          <li><strong>Media &amp; Apple Music:</strong> used to display currently playing tracks and control playback, volume, and AirPlay.</li>
+          <li><strong>Microphone:</strong> accessed strictly when you tap the <em>Talk</em> button on a live HomeKit camera that supports two-way audio.</li>
+          <li><strong>Front Camera (optional):</strong> when <em>Wake by Camera</em> is enabled, frames are processed strictly in real time on-device to measure ambient light and detect presence. No photos or videos are recorded, saved, or sent anywhere.</li>
+        </ul>
+
+        <h3>3. On-demand third-party services</h3>
+        <ul>
+          <li><strong>Apple WeatherKit &amp; Open-Meteo:</strong> approximate coordinates are sent only to retrieve current, hourly, and multi-day weather forecasts.</li>
+          <li><strong>Apple iTunes Search API:</strong> if the currently playing song has no local album artwork, the app queries the track title and artist to fetch the album cover image.</li>
+        </ul>
+
+        <h3>4. Privacy contact</h3>
+        <p>
+          If you have any questions about this Privacy Policy, please contact us at
+          <a href="mailto:petruspm@gmail.com" style="color: var(--accent);">petruspm@gmail.com</a>.
+        </p>
+      </section>
+    </div>
+
+    <footer>
+      &copy; 2026 Petrus Pires Marques &mdash; HomemadeHomeview
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById('btn-pt').classList.toggle('active', lang === 'pt-BR');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    }
+
+    (function initLang() {
+      var hash = window.location.hash.toLowerCase();
+      if (hash === '#privacy' || hash === '#support' || hash === '#faq-en') {
+        setLang('en');
+      } else if (hash === '#privacidade' || hash === '#suporte' || hash === '#faq') {
+        setLang('pt-BR');
+      } else {
+        var browserLang = (navigator.language || 'pt-BR').toLowerCase();
+        setLang(browserLang.startsWith('pt') ? 'pt-BR' : 'en');
+      }
+    })();
+  </script>
+</body>
+</html>
